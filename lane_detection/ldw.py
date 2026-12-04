@@ -15,7 +15,7 @@ def find_peaks(img, ndivisions, index, show=False):
     end = start + window
 
     summ = np.sum(img[start:end, :], axis=0)
-    peaks_x = argrelextrema(summ, np.greater, axis=0, order=2)[0]
+    peaks_x = argrelextrema(summ, np.greater, axis=0, order=20)[0]
     peaks_y = summ[peaks_x]
     sort_index = np.argsort(peaks_y, axis=0)
 
@@ -65,7 +65,7 @@ def process_frame(img, specs):
 
     cv2.imshow('gray,opening,hls_binary', final)
     cv2.imshow('bird view', bird_img)
-
+    
     # Fix maximun values in vertical projection
     ndivisions = 10
     points = [[[0., 0.]]]
@@ -93,9 +93,13 @@ def process_frame(img, specs):
     cv2.imshow('image', img)
     cv2.moveWindow('image', 0, 0)
 
+    cv2.imwrite('frame000.png', bird_img)
+    cv2.imwrite('intermediate.png', final)
+    cv2.imwrite('image.png', img)
+
 
 # DEMO FRAMES
-path = "assets/Frames/"
+# path = "assets/Frames/"
 # path = "assets/truck_video_001/"
 path = "assets/caltech-lanes/cordova1/"
 specs = open_set(path)
@@ -129,7 +133,7 @@ for frame in range(1, specs['frames']):
     img = cv2.imread(path + specs['base'] +
                      str(frame).zfill(specs['zfill']) + specs['ext'])
     process_frame(img, specs)
-    cv2.waitKey(specs['fps'])
+    cv2.waitKey(1000)
 
 
 cv2.waitKey(100)

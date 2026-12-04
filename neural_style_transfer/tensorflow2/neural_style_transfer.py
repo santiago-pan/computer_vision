@@ -110,8 +110,8 @@ def train_step(image):
 # Program
 
 
-content_path = 'images/<content-image>'
-style_path = 'images/<style-image>'
+content_path = 'images/content_1.jpg'
+style_path = 'images/pattern_4_small.jpg'
 
 content_image = load_img(content_path)
 style_image = load_img(style_path)
@@ -150,7 +150,7 @@ for n in range(epochs):
     for m in range(steps_per_epoch):
         step += 1
         train_step(image)
-        print(".", end='')    
+        print(".", end='')
     intermediate = tensor_to_image(image)
     imageio.imwrite("output/" + str(n) + ".jpg", intermediate)
 

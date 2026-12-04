@@ -1,27 +1,38 @@
-## Training CNN with tensorflow
+# Image Classification: Cats vs. Dogs
 
-Example using tensorflow to train a CNN for two classes (dog/cat)
+A convolutional neural network that classifies images as **cat** or **dog**,
+implemented twice: with TensorFlow 1 and with Keras on TensorFlow 2.
 
-## Requisites
+<p align="center">
+  <img src="./tensorflow2/train.py_plot.png" alt="Training curves" width="60%">
+</p>
 
-- OpenCV
-- Tensorflow
+## Model
+
+- Three VGG-style blocks of `Conv2D (3×3, ReLU, He init)` → `MaxPooling2D` → `Dropout`
+- Dense classifier (128 units + dropout) with a sigmoid output (binary cross-entropy)
+- Data augmentation with `ImageDataGenerator`: shifts and horizontal flips
+
+## Dataset
+
+Download the [Dogs vs. Cats](https://www.kaggle.com/c/dogs-vs-cats/data)
+dataset and arrange it as:
 
 ```
-pip install tensorflow
-pip install keras
-pip install pillow
+dataset_dogs_vs_cats/
+├── train/{cats,dogs}/
+└── test/{cats,dogs}/
 ```
 
-## How to
+## Usage
 
-```workon py3cv4```
+```bash
+pip install tensorflow keras pillow
 
-Train
+# TensorFlow 2 / Keras
+cd tensorflow2 && python train.py
 
-```python train.py```
-
-Validate
-
-```python predict.py filename```
-
+# TensorFlow 1
+cd tensorflow && python train.py
+python predict.py <image>
+```

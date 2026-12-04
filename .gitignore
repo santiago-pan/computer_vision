@@ -8,3 +8,22 @@
 /image_classification/training_data/*
 *.npy
 image_classification/dataset_dogs_vs_cats/*
+
+# OS / Python clutter
+.DS_Store
+__pycache__/
+
+# Large files
+*.weights
+*.avi
+/image_classification/tensorflow/cats_dogs.*
+/image_classification/tensorflow/checkpoint
+
+# Third-party darknet clone (own git repo, build outputs, 248 MB weights)
+/yolo/darknet/
+
+# Editor settings and script outputs
+.vscode/
+/lane_detection/frame000.png
+/lane_detection/image.png
+/lane_detection/intermediate.png

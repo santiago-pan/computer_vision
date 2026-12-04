@@ -5,8 +5,7 @@ from classes import BankNote
 
 def initAkaze():
     detector = cv2.AKAZE_create()
-    norm = cv2.NORM_HAMMING
-    matcher = cv2.BFMatcher(norm)
+    matcher = cv2.BFMatcher(cv2.NORM_HAMMING2, crossCheck=False)
     return detector, matcher
 
 
@@ -86,8 +85,13 @@ def exploreMatch(imgObject, imgFrame, kpPairs, status=None, H=None):
 
 
 def matchAndDraw(imgObject, imgFrame, kp1, desc1, kp2, desc2, matcher):
-    rawMatches = matcher.knnMatch(desc1, trainDescriptors=desc2, k=2)
+
+    if desc2 is None:
+        return imgFrame, None
+    rawMatches = matcher.knnMatch(desc1, desc2, k=2)
+
     p1, p2, kpPairs = filterMatches(kp1, kp2, rawMatches)
+
     if len(p1) >= 4:
         H, status = cv2.findHomography(p1, p2, cv2.RANSAC, 5.0)
     else:
@@ -110,13 +114,14 @@ def loadBankNoteImage(imgFile, detector):
 
 
 def loadBankNotes(detector):
-    imageFiles = ["50bill_small.jpg",
-                  "5pounds_small.jpg",
-                  "100czechkoruna_small.jpg"]
+    imageFiles = ["nt100f.jpg",
+                  "nt100b.jpg",
+                  "nt1000f.jpg",
+                  "nt1000b.jpg"]
     return [loadBankNoteImage(img, detector) for img in imageFiles]
 
 
-def detector(captureVideo):
+def doDetection(captureVideo):
 
     # Capture video
     videOut = None
@@ -133,10 +138,12 @@ def detector(captureVideo):
 
     # Start video
     cap = cv2.VideoCapture(0)
+
     while(True):
 
         # Capture frame-by-frame
         ret, frame = cap.read()
+
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
         winnerIndex = 0
@@ -172,4 +179,4 @@ def detector(captureVideo):
         videOut.release()
 
 
-detector(False)
+doDetection(False)

@@ -9,10 +9,9 @@ from keras.preprocessing.image import ImageDataGenerator
 from keras.utils import to_categorical
 from matplotlib import pyplot
 
-from dataset import *
-
-
 # define cnn model
+
+
 def define_model():
     model = Sequential()
     model.add(Conv2D(32, (3, 3), activation='relu', kernel_initializer='he_uniform',
@@ -61,13 +60,19 @@ def run_test_harness():
 
     # create data generator
     train_datagen = ImageDataGenerator(rescale=1.0/255.0,
-                                       width_shift_range=0.1, height_shift_range=0.1, horizontal_flip=True)
+                                       width_shift_range=0.1,
+                                       height_shift_range=0.1,
+                                       horizontal_flip=True,
+                                       validation_split=0.8)
 
     test_datagen = ImageDataGenerator(rescale=1.0/255.0)
 
     # prepare iterators
     train_it = train_datagen.flow_from_directory('../dataset_dogs_vs_cats/train/',
-                                                 class_mode='binary', batch_size=64, target_size=(200, 200))
+                                                 class_mode='binary',
+                                                 batch_size=64,
+                                                 target_size=(200, 200),
+                                                 subset='training')
 
     test_it = test_datagen.flow_from_directory('../dataset_dogs_vs_cats/test/',
                                                class_mode='binary', batch_size=64, target_size=(200, 200))

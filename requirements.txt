@@ -1,0 +1,11 @@
+numpy
+opencv-python
+scipy
+matplotlib
+pillow
+imageio
+h5py
+scikit-learn
+tensorflow
+tensorflow-hub
+keras
