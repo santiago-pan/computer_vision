@@ -85,6 +85,16 @@
       <br><sub><b>NumPy</b> · TensorFlow · Keras</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./plate_number"><img src="./plate_number/results/noise_series.png" alt="Licence plate recognition: classic vs. fast-alpr"></a>
+      <h3><a href="./plate_number">Licence Plate Recognition</a></h3>
+      A rebuilt 2004-style plate reader (edges, segmentation, template
+      matching) against fast-alpr, a YOLO detector plus transformer reader.
+      <br><sub><b>OpenCV</b> · YOLOv9 · ONNX · OCR</sub>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 ## Getting started
@@ -104,7 +114,8 @@ Each project is self-contained: `cd` into its folder and follow its README.
 .
 ├── banknote_detector/       # AKAZE banknote recognition (webcam)
 ├── products_detector/       # Multi-instance product detection on shelves
-├── lane_detection/          # Lane-departure warning pipeline
+├── lane_detection/          # Classic lane detection vs. UFLDv2
+├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr
 ├── neural_style_transfer/   # NST in TensorFlow 1 and TensorFlow 2
 ├── image_classification/    # Cats vs. dogs CNN
 ├── galaxy/                  # Procedural 3D starfield video

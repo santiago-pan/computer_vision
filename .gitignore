@@ -32,3 +32,9 @@ __pycache__/
 /lane_detection/.venv/
 /lane_detection/weights/
 /lane_detection/third_party/
+
+# Plate numbers: virtualenv (photos and labels in assets/ are already ignored)
+/plate_number/.venv/
+
+# Per-project virtualenvs
+.venv/

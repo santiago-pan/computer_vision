@@ -1,0 +1,185 @@
+{
+ "photos": 14,
+ "summary": {
+  "classic": {
+   "exact": 3,
+   "char_accuracy": 0.6211734693877552,
+   "median_ms": 2.9621670037158765
+  },
+  "modern": {
+   "exact": 12,
+   "char_accuracy": 0.9553571428571429,
+   "median_ms": 13.687437502085231
+  }
+ },
+ "per_photo": {
+  "coche1.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.8571428571428572,
+    "ms": 4.037999999127351
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.547916998504661
+   }
+  },
+  "coche1EfectoIluminiacion.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.8571428571428572,
+    "ms": 2.886000002035871
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 12.637332998565398
+   }
+  },
+  "coche1Ruido20%.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.4285714285714286,
+    "ms": 3.9280000055441633
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 15.062625010614283
+   }
+  },
+  "coche1Ruido30.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.1428571428571429,
+    "ms": 2.389291999861598
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 14.55091600655578
+   }
+  },
+  "coche1Ruido35.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.0,
+    "ms": 1.9780419970629737
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.530458003515378
+   }
+  },
+  "coche2.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.5,
+    "ms": 2.8331250068731606
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.078292002319358
+   }
+  },
+  "coche3.jpg": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.5,
+    "ms": 3.385167001397349
+   },
+   "modern": {
+    "exact": false,
+    "char_accuracy": 0.5,
+    "ms": 14.108709001448005
+   }
+  },
+  "coche4.jpg": {
+   "classic": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 2.613999997265637
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.093790999846533
+   }
+  },
+  "coche5.JPG": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.25,
+    "ms": 3.038334005395882
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 21.54366599279456
+   }
+  },
+  "coche6.JPG": {
+   "classic": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 3.579666998120956
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 22.16733399836812
+   }
+  },
+  "coche7.JPG": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.8571428571428572,
+    "ms": 2.748874991084449
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.602542006992735
+   }
+  },
+  "coche8.JPG": {
+   "classic": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 3.617915994254872
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 14.792582995141856
+   }
+  },
+  "coche9.JPG": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.4285714285714286,
+    "ms": 4.193957996903919
+   },
+   "modern": {
+    "exact": true,
+    "char_accuracy": 1.0,
+    "ms": 13.24400000157766
+   }
+  },
+  "coche10.JPG": {
+   "classic": {
+    "exact": false,
+    "char_accuracy": 0.875,
+    "ms": 2.830583995091729
+   },
+   "modern": {
+    "exact": false,
+    "char_accuracy": 0.875,
+    "ms": 13.772332997177728
+   }
+  }
+ }
+}
