@@ -39,11 +39,11 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="./lane_detection"><img src="./lane_detection/results/image.png" alt="Lane detection"></a>
+      <a href="./lane_detection"><img src="./lane_detection/results/comparison.png" alt="Lane detection: classic vs. UFLDv2"></a>
       <h3><a href="./lane_detection">Lane Detection</a></h3>
-      Lane-departure warning pipeline: color filtering, bird's-eye
-      perspective warp, histogram peak search and back-projection.
-      <br><sub><b>OpenCV</b> · Perspective transform · Hough</sub>
+      A hand-tuned OpenCV pipeline (edge filtering, bird's-eye warp, histogram
+      peaks) compared side by side with UFLDv2, a 2022 deep lane detector.
+      <br><sub><b>OpenCV</b> · <b>PyTorch</b> · UFLDv2 · Perspective transform</sub>
     </td>
     <td width="50%" valign="top">
       <a href="./neural_style_transfer"><img src="./neural_style_transfer/tensorflow2/results/generated_image_1.jpg" alt="Neural style transfer"></a>

@@ -1,0 +1,13 @@
+{
+  "frames": 710,
+  "base": "f",
+  "ext": ".png",
+  "zfill": 5,
+  "fps": 10,
+  "tilt": 0,
+  "center_point": 760,
+  "far_point": 560,
+  "near_point": 700,
+  "far_aperture": 234,
+  "near_aperture": 682
+}

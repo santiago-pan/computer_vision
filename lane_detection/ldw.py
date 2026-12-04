@@ -1,9 +1,23 @@
+"""Classic lane detection: edge filtering, bird's-eye warp and histogram peaks.
+
+Usage:
+    python ldw.py assets/tonkin/ specs/tonkin.json          # interactive
+    python ldw.py assets/tonkin/ specs/tonkin.json --save out/  # save stages
+"""
+import argparse
+import glob
+import os
+
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.signal import argrelextrema
 
 from open_set import open_set
+
+# Bird's-eye view size
+BV_WIDTH = 800
+BV_HEIGHT = 1200
 
 
 # Find peaks and returns positions
@@ -31,9 +45,7 @@ def find_peaks(img, ndivisions, index, show=False):
 
     if (show):
         print('peaks_x: ', peaks_x)
-        print('peaks_x shape: ', peaks_x)
         print('peaks_y: ', peaks_y)
-        print('peaks_y shape: ', peaks_y.shape)
         print('points: ', points)
         plt.plot(summ)
         plt.plot(peaks_x, peaks_y, 'ro')
@@ -42,99 +54,99 @@ def find_peaks(img, ndivisions, index, show=False):
     return points
 
 
-def process_frame(img, specs):
+class ClassicLaneDetector:
+    """Hand-tuned pipeline driven by the camera geometry in a specs file."""
 
-    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    hls = cv2.cvtColor(img, cv2.COLOR_BGR2HLS)
-    hls_gray = hls[:, :, 2]
-    gray_filtered = cv2.bilateralFilter(gray, 7, 50, 50)
-    edges_filtered = cv2.Canny(gray_filtered, 10, 150)
+    def __init__(self, specs):
+        tilt = specs['tilt']
+        far_point = specs['far_point']
+        near_point = specs['near_point']
+        center_point = specs['center_point']
+        far_aperture = specs['far_aperture']
+        near_aperture = specs['near_aperture']
 
-    # sobelx = cv2.Sobel(hls_gray, cv2.CV_64F, 1, 0)
-    # abs_sobelx = np.absolute(sobelx)
-    # scaled_sobel = np.uint8(255*abs_sobelx/np.max(abs_sobelx))
+        # Region of interest: trapezoid on the road, mapped to a rectangle
+        self.PA = [center_point-far_aperture+tilt, far_point]
+        self.PB = [center_point+far_aperture+tilt, far_point]
+        self.PC = [center_point+near_aperture, near_point]
+        self.PD = [center_point-near_aperture, near_point]
 
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 5))
-    opening = cv2.morphologyEx(edges_filtered, cv2.MORPH_CLOSE, kernel)
+        src = np.array([self.PA, self.PB, self.PC, self.PD], dtype="float32")
+        self.dst = np.array([[0., 0.], [BV_WIDTH, 0.],
+                             [BV_WIDTH, BV_HEIGHT], [0., BV_HEIGHT]],
+                            dtype="float32")
 
-    _, hls_binary = cv2.threshold(edges_filtered, 70, 255, cv2.THRESH_BINARY)
+        self.M = cv2.getPerspectiveTransform(src, self.dst)
+        self.M_inverse = cv2.getPerspectiveTransform(self.dst, src)
 
-    bird_img = cv2.warpPerspective(hls_binary, M, (bv_width, bv_height))
+    def process_frame(self, img):
+        """Return (annotated image, filtering panel, bird's-eye view)."""
+        img = img.copy()
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        gray_filtered = cv2.bilateralFilter(gray, 7, 50, 50)
+        edges_filtered = cv2.Canny(gray_filtered, 10, 150)
 
-    final = cv2.hconcat((gray, opening, hls_binary))
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 5))
+        opening = cv2.morphologyEx(edges_filtered, cv2.MORPH_CLOSE, kernel)
 
-    cv2.imshow('gray,opening,hls_binary', final)
-    cv2.imshow('bird view', bird_img)
-    
-    # Fix maximun values in vertical projection
-    ndivisions = 10
-    points = [[[0., 0.]]]
-    for index in range(0, ndivisions+4):
-        cpoints = find_peaks(
-            bird_img, ndivisions, index, show=False)
+        _, hls_binary = cv2.threshold(edges_filtered, 70, 255, cv2.THRESH_BINARY)
 
-        points = np.concatenate((points, cpoints))
+        bird_img = cv2.warpPerspective(hls_binary, self.M, (BV_WIDTH, BV_HEIGHT))
 
-    transformed = cv2.perspectiveTransform(points, M_inverse, dst)
+        filtering = cv2.hconcat((gray, opening, hls_binary))
 
-    for point in transformed:
-        cv2.circle(img, (int(point[0][0]), int(
-            point[0][1])), 2, (255, 0, 0), 3)
+        # Fix maximun values in vertical projection
+        ndivisions = 10
+        points = [[[0., 0.]]]
+        for index in range(0, ndivisions+4):
+            cpoints = find_peaks(bird_img, ndivisions, index, show=False)
+            points = np.concatenate((points, cpoints))
 
-    cv2.line(img, tuple(np.array(PA, dtype=int)),
-             tuple(np.array(PB, dtype=int)), (0, 0, 255), 3)
-    cv2.line(img, tuple(np.array(PB, dtype=int)),
-             tuple(np.array(PC, dtype=int)), (0, 0, 255), 3)
-    cv2.line(img, tuple(np.array(PC, dtype=int)),
-             tuple(np.array(PD, dtype=int)), (0, 0, 255), 3)
-    cv2.line(img, tuple(np.array(PD, dtype=int)),
-             tuple(np.array(PA, dtype=int)), (0, 0, 255), 3)
+        transformed = cv2.perspectiveTransform(points, self.M_inverse, self.dst)
 
-    cv2.imshow('image', img)
-    cv2.moveWindow('image', 0, 0)
+        for point in transformed[1:]:
+            cv2.circle(img, (int(point[0][0]), int(point[0][1])), 2, (255, 0, 0), 3)
 
-    cv2.imwrite('frame000.png', bird_img)
-    cv2.imwrite('intermediate.png', final)
-    cv2.imwrite('image.png', img)
+        corners = [self.PA, self.PB, self.PC, self.PD]
+        for p, q in zip(corners, corners[1:] + corners[:1]):
+            cv2.line(img, tuple(np.array(p, dtype=int)),
+                     tuple(np.array(q, dtype=int)), (0, 0, 255), 3)
 
-
-# DEMO FRAMES
-# path = "assets/Frames/"
-# path = "assets/truck_video_001/"
-path = "assets/caltech-lanes/cordova1/"
-specs = open_set(path)
-
-tilt = specs['tilt']
-far_point = specs['far_point']
-near_point = specs['near_point']
-center_point = specs['near_point']
-far_aperture = specs['far_aperture']
-near_aperture = specs['near_aperture']
-
-# bird view
-bv_width = 800
-bv_height = 1200
-
-PA = [center_point-far_aperture+tilt, far_point]
-PB = [center_point+far_aperture+tilt, far_point]
-PC = [center_point+near_aperture, near_point]
-PD = [center_point-near_aperture, near_point]
-
-src = np.array([PA, PB, PC, PD], dtype="float32")
-
-dst = np.array([[0., 0.],  [bv_width, 0.],
-                [bv_width, bv_height], [0., bv_height]], dtype="float32")
+        return img, filtering, bird_img
 
 
-M = cv2.getPerspectiveTransform(src, dst)
-M_inverse = cv2.getPerspectiveTransform(dst, src)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('frames', help='folder with the frames (*.png)')
+    parser.add_argument('specs', nargs='?', help='camera specs (default: <frames>/specs.json)')
+    parser.add_argument('--save', metavar='DIR',
+                        help='write the first frame\'s stages to DIR and exit')
+    args = parser.parse_args()
 
-for frame in range(1, specs['frames']):
-    img = cv2.imread(path + specs['base'] +
-                     str(frame).zfill(specs['zfill']) + specs['ext'])
-    process_frame(img, specs)
-    cv2.waitKey(1000)
+    specs = open_set(args.specs or os.path.join(args.frames, 'specs.json'))
+    detector = ClassicLaneDetector(specs)
+    frames = sorted(glob.glob(os.path.join(args.frames, '*' + specs['ext'])))
+
+    for path in frames:
+        img, filtering, bird_img = detector.process_frame(cv2.imread(path))
+
+        if args.save:
+            os.makedirs(args.save, exist_ok=True)
+            cv2.imwrite(os.path.join(args.save, 'frame000.png'), bird_img)
+            cv2.imwrite(os.path.join(args.save, 'intermediate.png'), filtering)
+            cv2.imwrite(os.path.join(args.save, 'image.png'), img)
+            return
+
+        cv2.imshow('gray,opening,hls_binary', filtering)
+        cv2.imshow('bird view', bird_img)
+        cv2.imshow('image', img)
+        cv2.moveWindow('image', 0, 0)
+        if cv2.waitKey(int(1000 / specs['fps'])) & 0xFF == ord('q'):
+            break
+
+    cv2.destroyAllWindows()
 
 
-cv2.waitKey(100)
-cv2.destroyAllWindows()
+if __name__ == '__main__':
+    main()

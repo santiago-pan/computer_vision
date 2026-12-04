@@ -1,8 +1,12 @@
 import json
+import os
 
 
 def open_set(path):
-    with open(path + 'specs.json') as json_file:
+    """Load camera specs from a .json file, or from <folder>/specs.json."""
+    if not path.endswith('.json'):
+        path = os.path.join(path, 'specs.json')
+    with open(path) as json_file:
         data = json.load(json_file)
 
         specs = {

@@ -27,3 +27,8 @@ __pycache__/
 /lane_detection/frame000.png
 /lane_detection/image.png
 /lane_detection/intermediate.png
+
+# Lane detection: virtualenv, downloaded weights and code
+/lane_detection/.venv/
+/lane_detection/weights/
+/lane_detection/third_party/

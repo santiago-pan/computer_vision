@@ -9,3 +9,5 @@ scikit-learn
 tensorflow
 tensorflow-hub
 keras
+torch
+torchvision

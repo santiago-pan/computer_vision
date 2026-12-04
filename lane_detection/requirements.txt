@@ -1,0 +1,7 @@
+numpy
+opencv-python
+scipy
+matplotlib
+pillow
+torch
+torchvision
