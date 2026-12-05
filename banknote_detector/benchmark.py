@@ -35,7 +35,7 @@ BACKGROUNDS = [
     '../products_detector/products/estante1.jpg',
     '../products_detector/products/estante2.jpg',
     '../products_detector/products/estante3.jpg',
-    '../neural_style_transfer/tensorflow1/images/content_1.jpg',
+    '../neural_style_transfer/tensorflow1/images/content_2.jpg',
     '../neural_style_transfer/tensorflow1/images/content_3.jpg',
     '../neural_style_transfer/tensorflow1/images/content_4.jpg',
     '../galaxy/nebula.jpeg',

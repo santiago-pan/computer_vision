@@ -90,7 +90,7 @@ of the true one. Each method uses the threshold it needed on the video
 - **Size, blur and occlusion are close.** AKAZE does slightly better on
   mid-sized notes. LightGlue handles heavier blur and covering.
 - **Notes from the same series fool LightGlue.** An NT$500, which has no
-  reference, is named NT$1000 or NT$100 in 30 of 48 scenes, because the three
+  reference, is named NT$1000 or NT$100 in 33 of 48 scenes, because the three
   share a layout and printed patterns. AKAZE gets fooled in 6.
 
 ## The two pipelines

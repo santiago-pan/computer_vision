@@ -1,0 +1,35 @@
+{
+ "adain": {
+  "lake__starry_night": 0.669477540999651,
+  "lake__great_wave": 0.131580874993233,
+  "lake__the_scream": 0.16510754197952338,
+  "boats__starry_night": 0.11044287501135841,
+  "boats__great_wave": 0.060498041013488546,
+  "boats__the_scream": 0.07438312500016764,
+  "canal__starry_night": 0.3683564579987433,
+  "canal__great_wave": 0.06945258300402202,
+  "canal__the_scream": 0.07898679201025516
+ },
+ "styleid": {
+  "lake__starry_night": 29.966289959003916,
+  "lake__great_wave": 27.823301958997035,
+  "lake__the_scream": 27.819754124997417,
+  "boats__starry_night": 29.66725662499084,
+  "boats__great_wave": 30.103451792005217,
+  "boats__the_scream": 29.385819832998095,
+  "canal__starry_night": 33.77766279201023,
+  "canal__great_wave": 32.569422874978045,
+  "canal__the_scream": 32.29840991698438
+ },
+ "gatys": {
+  "lake__starry_night": 863.3807470409956,
+  "lake__great_wave": 776.2888777079934,
+  "lake__the_scream": 739.4650920419954,
+  "boats__starry_night": 637.3509523750108,
+  "boats__great_wave": 611.3541079580027,
+  "boats__the_scream": 614.6540920420084,
+  "canal__starry_night": 800.3858077919867,
+  "canal__great_wave": 813.8845143340004,
+  "canal__the_scream": 750.3733898329956
+ }
+}

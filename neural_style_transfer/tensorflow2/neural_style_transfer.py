@@ -1,40 +1,45 @@
-from __future__ import (absolute_import, division, print_function,
-                        unicode_literals)
+"""Neural style transfer by optimisation (Gatys et al., 2015), TensorFlow 2.
 
-import functools
+The output image starts as the content photo and is optimised with Adam so
+that its VGG-19 features match the content photo (block5_conv2) and the Gram
+matrices of the style image (block1-5_conv1), with a total-variation penalty.
+
+Usage:
+    python neural_style_transfer.py images/content_3.jpg ../styles/great_wave.jpg out.jpg
+"""
+import argparse
 import time
 
-import imageio
-import IPython.display as display
 import numpy as np
 import tensorflow as tf
-import tensorflow_hub as hub
 
-from nst_utils import *
+from nst_utils import load_img, tensor_to_image
+
+CONTENT_LAYERS = ['block5_conv2']
+STYLE_LAYERS = ['block1_conv1', 'block2_conv1', 'block3_conv1', 'block4_conv1', 'block5_conv1']
+STYLE_WEIGHT = 1e-2
+CONTENT_WEIGHT = 1e4
+TOTAL_VARIATION_WEIGHT = 30
 
 
 def vgg_layers(layer_names):
-    """ Creates a vgg model that returns a list of intermediate output values."""
-    # Load model. Load pretrained VGG, trained on imagenet data
+    """A VGG-19 (ImageNet weights) that returns the given intermediate layers."""
     vgg = tf.keras.applications.VGG19(include_top=False, weights='imagenet')
     vgg.trainable = False
-
     outputs = [vgg.get_layer(name).output for name in layer_names]
-
-    model = tf.keras.Model([vgg.input], outputs)
-    return model
+    return tf.keras.Model([vgg.input], outputs)
 
 
 def gram_matrix(input_tensor):
     result = tf.linalg.einsum('bijc,bijd->bcd', input_tensor, input_tensor)
     input_shape = tf.shape(input_tensor)
     num_locations = tf.cast(input_shape[1] * input_shape[2], tf.float32)
-    return result / (num_locations)
+    return result / num_locations
 
 
 class StyleContentModel(tf.keras.models.Model):
     def __init__(self, style_layers, content_layers):
-        super(StyleContentModel, self).__init__()
+        super().__init__()
         self.vgg = vgg_layers(style_layers + content_layers)
         self.style_layers = style_layers
         self.content_layers = content_layers
@@ -42,121 +47,64 @@ class StyleContentModel(tf.keras.models.Model):
         self.vgg.trainable = False
 
     def call(self, inputs):
-        "Expects float input in [0,1]"
-        inputs = inputs * 255.0
-        preprocessed_input = tf.keras.applications.vgg19.preprocess_input(inputs)
+        """Expects float input in [0, 1]."""
+        preprocessed_input = tf.keras.applications.vgg19.preprocess_input(inputs * 255.0)
         outputs = self.vgg(preprocessed_input)
-        style_outputs, content_outputs = (outputs[:self.num_style_layers],
-                                          outputs[self.num_style_layers:])
-
-        style_outputs = [gram_matrix(style_output)
-                         for style_output in style_outputs]
-
-        content_dict = {content_name: value
-                        for content_name, value
-                        in zip(self.content_layers, content_outputs)}
-
-        style_dict = {style_name: value
-                      for style_name, value
-                      in zip(self.style_layers, style_outputs)}
-
-        return {'content': content_dict, 'style': style_dict}
+        style_outputs, content_outputs = outputs[:self.num_style_layers], outputs[self.num_style_layers:]
+        style_outputs = [gram_matrix(s) for s in style_outputs]
+        return {'content': dict(zip(self.content_layers, content_outputs)),
+                'style': dict(zip(self.style_layers, style_outputs))}
 
 
 def clip_0_1(image):
     return tf.clip_by_value(image, clip_value_min=0.0, clip_value_max=1.0)
 
 
-def style_content_loss(outputs):
-    style_weight = 1e-2
-    content_weight = 1e4
+def stylize(content_path, style_path, epochs=10, steps_per_epoch=100, verbose=True):
+    """Return the stylised image (PIL) after epochs * steps_per_epoch Adam steps."""
+    content_image = load_img(content_path)
+    style_image = load_img(style_path)
+    extractor = StyleContentModel(STYLE_LAYERS, CONTENT_LAYERS)
+    style_targets = extractor(style_image)['style']
+    content_targets = extractor(content_image)['content']
+    opt = tf.optimizers.Adam(learning_rate=0.02, beta_1=0.99, epsilon=1e-1)
+    image = tf.Variable(content_image)
 
-    style_outputs = outputs['style']
-    content_outputs = outputs['content']
-    style_loss = tf.add_n([tf.reduce_mean((style_outputs[name] - style_targets[name])**2)
-                           for name in style_outputs.keys()])
-    style_loss *= style_weight / num_style_layers
+    def style_content_loss(outputs):
+        style_loss = tf.add_n([tf.reduce_mean((outputs['style'][n] - style_targets[n]) ** 2)
+                               for n in outputs['style']])
+        content_loss = tf.add_n([tf.reduce_mean((outputs['content'][n] - content_targets[n]) ** 2)
+                                 for n in outputs['content']])
+        return (style_loss * STYLE_WEIGHT / len(STYLE_LAYERS) +
+                content_loss * CONTENT_WEIGHT / len(CONTENT_LAYERS))
 
-    content_loss = tf.add_n([tf.reduce_mean((content_outputs[name] - content_targets[name])**2)
-                             for name in content_outputs.keys()])
-    content_loss *= content_weight / num_content_layers
-    loss = style_loss + content_loss
-    return loss
+    @tf.function()
+    def train_step(image):
+        with tf.GradientTape() as tape:
+            loss = style_content_loss(extractor(image))
+            loss += TOTAL_VARIATION_WEIGHT * tf.image.total_variation(image)
+        grad = tape.gradient(loss, image)
+        opt.apply_gradients([(grad, image)])
+        image.assign(clip_0_1(image))
 
-
-def high_pass_x_y(image):
-    x_var = image[:, :, 1:, :] - image[:, :, :-1, :]
-    y_var = image[:, 1:, :, :] - image[:, :-1, :, :]
-
-    return x_var, y_var
-
-
-def total_variation_loss(image):
-    x_deltas, y_deltas = high_pass_x_y(image)
-    return tf.reduce_sum(tf.abs(x_deltas)) + tf.reduce_sum(tf.abs(y_deltas))
-
-
-@tf.function()
-def train_step(image):
-    with tf.GradientTape() as tape:
-        outputs = extractor(image)
-        loss = style_content_loss(outputs)
-        loss += total_variation_weight * tf.image.total_variation(image)
-
-    grad = tape.gradient(loss, image)
-    opt.apply_gradients([(grad, image)])
-    image.assign(clip_0_1(image))
-
-# Program
+    start = time.time()
+    for n in range(epochs):
+        for _ in range(steps_per_epoch):
+            train_step(image)
+        if verbose:
+            print(f'epoch {n + 1}/{epochs}  {time.time() - start:.0f} s')
+    return tensor_to_image(image)
 
 
-content_path = 'images/content_1.jpg'
-style_path = 'images/pattern_4_small.jpg'
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('content')
+    parser.add_argument('style')
+    parser.add_argument('output')
+    parser.add_argument('--epochs', type=int, default=10, help='100 Adam steps each')
+    args = parser.parse_args()
+    stylize(args.content, args.style, epochs=args.epochs).save(args.output)
 
-content_image = load_img(content_path)
-style_image = load_img(style_path)
 
-# Content layer where will pull our feature maps
-content_layers = ['block5_conv2']
-
-# Style layer of interest
-style_layers = ['block1_conv1',
-                'block2_conv1',
-                'block3_conv1',
-                'block4_conv1',
-                'block5_conv1']
-
-num_content_layers = len(content_layers)
-num_style_layers = len(style_layers)
-
-extractor = StyleContentModel(style_layers, content_layers)
-
-style_targets = extractor(style_image)['style']
-content_targets = extractor(content_image)['content']
-
-opt = tf.optimizers.Adam(learning_rate=0.02, beta_1=0.99, epsilon=1e-1)
-
-start = time.time()
-
-epochs = 10
-steps_per_epoch = 100
-total_variation_weight = 30
-image = tf.Variable(content_image)
-
-start = time.time()
-
-step = 0
-for n in range(epochs):
-    for m in range(steps_per_epoch):
-        step += 1
-        train_step(image)
-        print(".", end='')
-    intermediate = tensor_to_image(image)
-    imageio.imwrite("output/" + str(n) + ".jpg", intermediate)
-
-    print("Train step: {}".format(step))
-
-end = time.time()
-print("Total time: {:.1f}".format(end - start))
-
-tensor_to_image('stylized-image-final').save(file_name)
+if __name__ == '__main__':
+    main()

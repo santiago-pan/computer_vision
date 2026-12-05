@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="./neural_style_transfer/infograph_4.png" alt="Neural style transfer example" width="90%">
+  <img src="./neural_style_transfer/results/comparison.jpg" alt="Neural style transfer: 2015 optimisation vs. AdaIN vs. StyleID" width="100%">
 </p>
 
 ---
@@ -46,11 +46,11 @@
       <br><sub><b>OpenCV</b> · <b>PyTorch</b> · UFLDv2 · Perspective transform</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="./neural_style_transfer"><img src="./neural_style_transfer/tensorflow2/results/generated_image_1.jpg" alt="Neural style transfer"></a>
+      <a href="./neural_style_transfer"><img src="./neural_style_transfer/results/outputs/styleid/canal__starry_night.jpg" alt="Neural style transfer"></a>
       <h3><a href="./neural_style_transfer">Neural Style Transfer</a></h3>
-      Repaints photos in the style of Van Gogh, Picasso or Kusama with a
-      VGG-19 network, in both TensorFlow 1 and TensorFlow 2.
-      <br><sub><b>TensorFlow</b> · Keras · VGG-19</sub>
+      Repaints photos as Van Gogh, Hokusai or Munch: my 2019 TensorFlow
+      optimisation against AdaIN and StyleID on Stable Diffusion.
+      <br><sub><b>TensorFlow</b> · <b>PyTorch</b> · VGG-19 · AdaIN · Stable Diffusion</sub>
     </td>
   </tr>
   <tr>
@@ -116,7 +116,7 @@ Each project is self-contained: `cd` into its folder and follow its README.
 ├── products_detector/       # Shelf product detection: AKAZE vs. OWLv2 + DINOv2
 ├── lane_detection/          # Classic lane detection vs. UFLDv2
 ├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr
-├── neural_style_transfer/   # NST in TensorFlow 1 and TensorFlow 2
+├── neural_style_transfer/   # Style transfer: 2015 optimisation vs. AdaIN vs. StyleID
 ├── image_classification/    # Cats vs. dogs CNN
 ├── galaxy/                  # Procedural 3D starfield video
 ├── icon-detector/           # App icon localisation in screenshots

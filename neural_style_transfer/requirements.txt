@@ -1,0 +1,12 @@
+# 2019 optimisation code
+tensorflow
+# AdaIN, StyleID and the metrics
+torch
+torchvision
+diffusers
+transformers
+accelerate
+safetensors
+lpips
+numpy
+pillow
