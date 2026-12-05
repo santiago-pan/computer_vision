@@ -1,0 +1,202 @@
+{
+ "operating_points": {
+  "akaze": 24.0,
+  "akaze_best": 12.0,
+  "modern": 75.0,
+  "owl": 6.554,
+  "catalogue": 32.0
+ },
+ "methods": {
+  "akaze": {
+   "label": "AKAZE sliding window (2019)",
+   "totals": {
+    "right": 8,
+    "wrong": 4,
+    "missed": 44
+   },
+   "per_product": {
+    "Dobry apple 1L": {
+     "right": 3,
+     "wrong": 3,
+     "missed": 21
+    },
+    "Dobry orange 1L": {
+     "right": 2,
+     "wrong": 0,
+     "missed": 11
+    },
+    "Dobry multifruit 1L": {
+     "right": 0,
+     "wrong": 1,
+     "missed": 11
+    },
+    "Rich apple 1L": {
+     "right": 3,
+     "wrong": 0,
+     "missed": 1
+    }
+   },
+   "average_precision": {
+    "Dobry apple 1L": 0.240318480861244,
+    "Dobry orange 1L": 0.21648107327455154,
+    "Dobry multifruit 1L": 0.17818181818181816,
+    "Rich apple 1L": 0.8928571428571428
+   },
+   "mean_ap": 0.3819596287936891
+  },
+  "akaze_best": {
+   "label": "AKAZE at its best threshold",
+   "totals": {
+    "right": 23,
+    "wrong": 70,
+    "missed": 29
+   },
+   "per_product": {
+    "Dobry apple 1L": {
+     "right": 8,
+     "wrong": 11,
+     "missed": 16
+    },
+    "Dobry orange 1L": {
+     "right": 5,
+     "wrong": 35,
+     "missed": 8
+    },
+    "Dobry multifruit 1L": {
+     "right": 6,
+     "wrong": 20,
+     "missed": 5
+    },
+    "Rich apple 1L": {
+     "right": 4,
+     "wrong": 4,
+     "missed": 0
+    }
+   },
+   "average_precision": {
+    "Dobry apple 1L": 0.240318480861244,
+    "Dobry orange 1L": 0.21648107327455154,
+    "Dobry multifruit 1L": 0.17818181818181816,
+    "Rich apple 1L": 0.8928571428571428
+   },
+   "mean_ap": 0.3819596287936891
+  },
+  "owl": {
+   "label": "OWLv2 image prompt",
+   "totals": {
+    "right": 40,
+    "wrong": 149,
+    "missed": 12
+   },
+   "per_product": {
+    "Dobry apple 1L": {
+     "right": 17,
+     "wrong": 41,
+     "missed": 7
+    },
+    "Dobry orange 1L": {
+     "right": 9,
+     "wrong": 61,
+     "missed": 4
+    },
+    "Dobry multifruit 1L": {
+     "right": 10,
+     "wrong": 28,
+     "missed": 1
+    },
+    "Rich apple 1L": {
+     "right": 4,
+     "wrong": 19,
+     "missed": 0
+    }
+   },
+   "average_precision": {
+    "Dobry apple 1L": 0.2529688655586616,
+    "Dobry orange 1L": 0.14317527133061114,
+    "Dobry multifruit 1L": 0.30006416249610446,
+    "Rich apple 1L": 0.85
+   },
+   "mean_ap": 0.3865520748463443
+  },
+  "modern": {
+   "label": "OWLv2 + DINOv2 + LightGlue",
+   "totals": {
+    "right": 32,
+    "wrong": 13,
+    "missed": 20
+   },
+   "per_product": {
+    "Dobry apple 1L": {
+     "right": 15,
+     "wrong": 1,
+     "missed": 9
+    },
+    "Dobry orange 1L": {
+     "right": 4,
+     "wrong": 0,
+     "missed": 9
+    },
+    "Dobry multifruit 1L": {
+     "right": 9,
+     "wrong": 12,
+     "missed": 2
+    },
+    "Rich apple 1L": {
+     "right": 4,
+     "wrong": 0,
+     "missed": 0
+    }
+   },
+   "average_precision": {
+    "Dobry apple 1L": 0.8173544096854013,
+    "Dobry orange 1L": 0.7637357694037856,
+    "Dobry multifruit 1L": 0.8584529505582137,
+    "Rich apple 1L": 1.0
+   },
+   "mean_ap": 0.8598857824118502
+  },
+  "catalogue": {
+   "label": "Same, references competing per box",
+   "totals": {
+    "right": 49,
+    "wrong": 26,
+    "missed": 3
+   },
+   "per_product": {
+    "Dobry apple 1L": {
+     "right": 23,
+     "wrong": 10,
+     "missed": 1
+    },
+    "Dobry orange 1L": {
+     "right": 12,
+     "wrong": 3,
+     "missed": 1
+    },
+    "Dobry multifruit 1L": {
+     "right": 10,
+     "wrong": 10,
+     "missed": 1
+    },
+    "Rich apple 1L": {
+     "right": 4,
+     "wrong": 3,
+     "missed": 0
+    }
+   },
+   "average_precision": {
+    "Dobry apple 1L": 0.8647727272727272,
+    "Dobry orange 1L": 0.9346153846153846,
+    "Dobry multifruit 1L": 0.8981191222570533,
+    "Rich apple 1L": 1.0
+   },
+   "mean_ap": 0.9243768085362913
+  }
+ },
+ "seconds": {
+  "akaze_per_product_and_shelf": 0.625541854504263,
+  "owl_per_product_and_shelf": 4.837831395489047,
+  "modern_index_per_shelf": 3.909255624981597,
+  "modern_search_per_product_and_shelf": 3.6910212914954172
+ }
+}

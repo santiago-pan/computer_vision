@@ -30,11 +30,11 @@
       <br><sub><b>OpenCV</b> · <b>PyTorch</b> · AKAZE · LightGlue · Homography</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="./products_detector"><img src="./products_detector/results/detection_map_producto15_estante3.jpg" alt="Products detector"></a>
+      <a href="./products_detector"><img src="./products_detector/results/comparison.jpg" alt="Products detector: AKAZE vs. OWLv2 + DINOv2 + LightGlue"></a>
       <h3><a href="./products_detector">Products Detector</a></h3>
-      Finds every instance of a product on a supermarket shelf, detecting
-      multiple objects from a single reference image.
-      <br><sub><b>OpenCV</b> · AKAZE · Multi-object detection</sub>
+      Finds every package of a product on a supermarket shelf from one photo:
+      the 2019 AKAZE sliding window against OWLv2 + DINOv2 + LightGlue.
+      <br><sub><b>OpenCV</b> · <b>PyTorch</b> · AKAZE · OWLv2 · DINOv2 · LightGlue</sub>
     </td>
   </tr>
   <tr>
@@ -113,7 +113,7 @@ Each project is self-contained: `cd` into its folder and follow its README.
 ```
 .
 ├── banknote_detector/       # Banknote recognition: AKAZE vs. LightGlue
-├── products_detector/       # Multi-instance product detection on shelves
+├── products_detector/       # Shelf product detection: AKAZE vs. OWLv2 + DINOv2
 ├── lane_detection/          # Classic lane detection vs. UFLDv2
 ├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr
 ├── neural_style_transfer/   # NST in TensorFlow 1 and TensorFlow 2
