@@ -23,11 +23,11 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="./banknote_detector"><img src="./banknote_detector/demo/frame1.png" alt="Banknote detector"></a>
+      <a href="./banknote_detector"><img src="./banknote_detector/results/video_still.png" alt="Banknote detector: AKAZE vs. LightGlue"></a>
       <h3><a href="./banknote_detector">Banknote Detector</a></h3>
-      Real-time banknote recognition from a webcam using AKAZE local features,
-      brute-force matching and RANSAC homography.
-      <br><sub><b>OpenCV</b> · AKAZE · Homography</sub>
+      One-shot banknote recognition from a single photo per note: the 2019
+      AKAZE pipeline against ALIKED + LightGlue on the ECB's €20 printing video.
+      <br><sub><b>OpenCV</b> · <b>PyTorch</b> · AKAZE · LightGlue · Homography</sub>
     </td>
     <td width="50%" valign="top">
       <a href="./products_detector"><img src="./products_detector/results/detection_map_producto15_estante3.jpg" alt="Products detector"></a>
@@ -112,7 +112,7 @@ Each project is self-contained: `cd` into its folder and follow its README.
 
 ```
 .
-├── banknote_detector/       # AKAZE banknote recognition (webcam)
+├── banknote_detector/       # Banknote recognition: AKAZE vs. LightGlue
 ├── products_detector/       # Multi-instance product detection on shelves
 ├── lane_detection/          # Classic lane detection vs. UFLDv2
 ├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr

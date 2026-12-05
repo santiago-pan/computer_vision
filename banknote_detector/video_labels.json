@@ -1,0 +1,8 @@
+{
+ "video": "New 20 Euro Banknotes Printing Production, European Central Bank, CC BY 3.0",
+ "source": "https://commons.wikimedia.org/wiki/File:New_20_Euro_Banknotes_Printing_Production.webm",
+ "note": "Hand labels, one frame per second (frame 25*t). Ranges are inclusive [first, last] seconds. Seconds not listed are ambiguous (stacks seen edge-on, blurred sheets) and are not scored.",
+ "finished": [[211, 213], [396, 397], [400, 423], [425, 446], [456, 461], [465, 467], [471, 473], [521, 524]],
+ "partly_printed": [[128, 140], [171, 181], [187, 201], [206, 210], [214, 222], [230, 243]],
+ "no_note": [[0, 14], [26, 124], [163, 165], [249, 253], [270, 309], [321, 325], [351, 391], [398, 399], [482, 492], [530, 552]]
+}

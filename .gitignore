@@ -38,3 +38,4 @@ __pycache__/
 
 # Per-project virtualenvs
 .venv/
+/banknote_detector/videos/

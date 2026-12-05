@@ -1,0 +1,40 @@
+{
+ "video": "New 20 Euro Banknotes Printing Production, European Central Bank, CC BY 3.0",
+ "source": "https://commons.wikimedia.org/wiki/File:New_20_Euro_Banknotes_Printing_Production.webm",
+ "min_inliers": 20,
+ "seconds": {
+  "finished": 67,
+  "partly_printed": 67,
+  "no_note": 244
+ },
+ "methods": {
+  "akaze": {
+   "label": "AKAZE (2019)",
+   "at_20_inliers": {
+    "finished_found": 0,
+    "partly_printed_found": 0,
+    "false_alarms": 0,
+    "wrong_note": 0
+   },
+   "median_ms_per_frame": 49.07041697879322,
+   "no_false_alarm_threshold": 9,
+   "finished_found_at_that_threshold": 11,
+   "partly_printed_found_at_that_threshold": 1,
+   "wrong_note_at_that_threshold": 3
+  },
+  "lightglue": {
+   "label": "ALIKED + LightGlue",
+   "at_20_inliers": {
+    "finished_found": 18,
+    "partly_printed_found": 5,
+    "false_alarms": 0,
+    "wrong_note": 3
+   },
+   "median_ms_per_frame": 930.1228749973234,
+   "no_false_alarm_threshold": 19,
+   "finished_found_at_that_threshold": 18,
+   "partly_printed_found_at_that_threshold": 6,
+   "wrong_note_at_that_threshold": 3
+  }
+ }
+}

@@ -1,0 +1,7 @@
+opencv-python>=4.8,<5   # OpenCV 5 drops AKAZE_create from the main package
+numpy
+matplotlib
+pillow
+torch
+kornia
+lightglue @ git+https://github.com/cvg/LightGlue.git
