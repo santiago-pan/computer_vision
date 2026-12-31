@@ -40,3 +40,7 @@ __pycache__/
 # Per-project virtualenvs
 .venv/
 /banknote_detector/videos/
+
+# ECG digitizer: real recordings and extracted signals (never commit)
+/ecg_digitizer/data/
+/ecg_digitizer/output/

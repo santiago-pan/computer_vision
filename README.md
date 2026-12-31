@@ -93,7 +93,13 @@
       matching) against fast-alpr, a YOLO detector plus transformer reader.
       <br><sub><b>OpenCV</b> · YOLOv9 · ONNX · OCR</sub>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="./ecg_digitizer"><img src="./ecg_digitizer/results/traces.png" alt="ECG digitizer: classic tracing vs. a pretrained AI"></a>
+      <h3><a href="./ecg_digitizer">ECG Digitizer</a></h3>
+      Turns ECG printouts into signals: exact values read from vector PDFs,
+      used to score a classic OpenCV tracer against a pretrained U-Net.
+      <br><sub><b>OpenCV</b> · <b>PyTorch</b> · U-Net · Dynamic programming · WFDB</sub>
+    </td>
   </tr>
 </table>
 
@@ -116,6 +122,7 @@ Each project is self-contained: `cd` into its folder and follow its README.
 ├── products_detector/       # Shelf product detection: AKAZE vs. OWLv2 + DINOv2
 ├── lane_detection/          # Classic lane detection vs. UFLDv2
 ├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr
+├── ecg_digitizer/           # ECG printouts to signals: OpenCV vs. pretrained U-Net
 ├── neural_style_transfer/   # Style transfer: 2015 optimisation vs. AdaIN vs. StyleID
 ├── image_classification/    # Cats vs. dogs CNN
 ├── galaxy/                  # Procedural 3D starfield video

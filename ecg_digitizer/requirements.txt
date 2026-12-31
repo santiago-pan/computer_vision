@@ -1,0 +1,7 @@
+pdfplumber
+numpy
+scipy
+wfdb
+opencv-python-headless>=4.8,<5
+pytest
+matplotlib>=3.8,<4
