@@ -1,24 +1,42 @@
 <h1 align="center">Computer Vision Projects</h1>
 
 <p align="center">
-  A collection of computer vision and deep learning experiments: feature matching,
-  lane detection, CNN classification, neural style transfer and generative graphics.
+  Computer vision experiments, many of them classic methods against today's deep learning:
+  ECG digitizing, feature matching, lane detection, plate reading and style transfer.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
   <img src="https://img.shields.io/badge/OpenCV-4-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
   <img src="https://img.shields.io/badge/TensorFlow-1%20%26%202-FF6F00?logo=tensorflow&logoColor=white" alt="TensorFlow">
   <img src="https://img.shields.io/badge/Keras-D00000?logo=keras&logoColor=white" alt="Keras">
 </p>
 
-<p align="center">
-  <img src="./neural_style_transfer/results/comparison.jpg" alt="Neural style transfer: 2015 optimisation vs. AdaIN vs. StyleID" width="100%">
-</p>
-
 ---
 
-## Projects
+## Featured: ECG Digitizer
+
+<p align="center">
+  <a href="./ecg_digitizer"><img src="./ecg_digitizer/results/hero.png" alt="A tilted photo of an ECG, and the signals read from it" width="100%"></a>
+</p>
+
+**Turns ECG printouts back into signals a computer can analyse.** Some ECG PDFs still
+hold the exact signal as vector lines. I read it out and use it to score a classic
+OpenCV tracer against a pretrained 2026 neural network, sample by sample.
+
+| 36 clean and damaged images | Classic (OpenCV) | Pretrained AI |
+| --- | :---: | :---: |
+| Better result | **31** | 5 |
+| Mean signal-to-noise ratio | **11.4 dB** | 6.9 dB |
+| Within 0.1 mV where leads cross, still the hard part | 43% | 20% |
+
+The classic tracer was tuned on these pages, and the photos and other damage are simulated.
+**[See the comparison and how fair it is →](./ecg_digitizer)**
+
+<sub><b>OpenCV</b> · <b>PyTorch</b> · U-Net · Dynamic programming · WFDB</sub>
+
+## More projects
 
 <table>
   <tr>
@@ -93,13 +111,7 @@
       matching) against fast-alpr, a YOLO detector plus transformer reader.
       <br><sub><b>OpenCV</b> · YOLOv9 · ONNX · OCR</sub>
     </td>
-    <td width="50%" valign="top">
-      <a href="./ecg_digitizer"><img src="./ecg_digitizer/results/traces.png" alt="ECG digitizer: classic tracing vs. a pretrained AI"></a>
-      <h3><a href="./ecg_digitizer">ECG Digitizer</a></h3>
-      Turns ECG printouts into signals: exact values read from vector PDFs,
-      used to score a classic OpenCV tracer against a pretrained U-Net.
-      <br><sub><b>OpenCV</b> · <b>PyTorch</b> · U-Net · Dynamic programming · WFDB</sub>
-    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -118,11 +130,11 @@ Each project is self-contained: `cd` into its folder and follow its README.
 
 ```
 .
+├── ecg_digitizer/           # ECG printouts to signals: OpenCV vs. pretrained U-Net
 ├── banknote_detector/       # Banknote recognition: AKAZE vs. LightGlue
 ├── products_detector/       # Shelf product detection: AKAZE vs. OWLv2 + DINOv2
 ├── lane_detection/          # Classic lane detection vs. UFLDv2
 ├── plate_number/            # Licence plate reading: 2004 style vs. fast-alpr
-├── ecg_digitizer/           # ECG printouts to signals: OpenCV vs. pretrained U-Net
 ├── neural_style_transfer/   # Style transfer: 2015 optimisation vs. AdaIN vs. StyleID
 ├── image_classification/    # Cats vs. dogs CNN
 ├── galaxy/                  # Procedural 3D starfield video

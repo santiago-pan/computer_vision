@@ -1,11 +1,12 @@
-"""Draw the comparison figures from evaluate.py's results. Only traces are drawn, never the page.
+"""Draw the README figures. Only the grid area and the traces are shown, never a page header.
 
-    python figure.py data/b_12_leads.pdf --modern output/modern --case photo
+    python figure.py data/b_12_leads.pdf --case "clean 200 dpi" --hero data/b_6_leads.pdf 2
 """
 import argparse
 import csv
 from pathlib import Path
 
+import cv2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -23,6 +24,43 @@ PAGES = [("b_6_leads", "2", "B, 6 leads, page 2\nno crossings"), ("b_6_leads", "
          ("a", "1", "A, 12 leads\ndrift, noise"), ("b_12_leads", "1", "B, 12 leads\nmany crossings")]
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 10, "text.color": INK, "axes.labelcolor": SOFT,
                      "xtick.color": SOFT, "ytick.color": SOFT})
+
+
+def hero(pdf, page, seconds, output):
+    """A simulated phone photo of the first seconds of a page, and what the classic method reads from it."""
+    recording = read_pdf(pdf)
+    names = [n for n in LEADS if n in recording.places and recording.places[n].page == page]
+    place = recording.places[names[0]]
+    dpi, cal = 200, recording.calibration
+    sheet = damage.page_image(recording, pdf, page, dpi)
+    edge = round(damage.MARGIN * sheet.shape[1] / (1 + 2 * damage.MARGIN))
+    grid = sheet[edge:-edge, edge:-edge]
+    grid = grid[:, :round((place.x - place.box[0] + seconds * cal.points_per_second) * dpi / 72)]
+    sheet = cv2.copyMakeBorder(grid, 60, 60, 60, 60, cv2.BORDER_CONSTANT, value=(255,) * 3)
+    photo = damage.photo(sheet)
+    found = raster_classic.digitize(photo, len(names), cal.speed, cal.gain)
+
+    fig, (left, right) = plt.subplots(1, 2, figsize=(13.5, 6), gridspec_kw={"width_ratios": [1, 1.25], "wspace": 0.14})
+    left.imshow(photo[:, :, ::-1])
+    left.axis("off")
+    left.set_title("Photo in", loc="left", fontsize=15, fontweight="bold", color=INK, pad=12)
+    right.set_title("Signal out", loc="left", fontsize=15, fontweight="bold", color=INK, pad=12)
+    levels = np.array([-recording.places[n].zero / cal.points_per_mv for n in names])
+    for name, level, (time, mv) in zip(names, levels, found):
+        right.plot(time, mv + level, color=COLOURS["classic"], lw=1.6)
+        right.text(-0.06, level, name, ha="right", va="center", color=INK, fontsize=11)
+    corner = seconds + 0.12
+    right.plot([corner, corner], [levels[-1], levels[-1] + 1], color=INK, lw=2)
+    right.text(corner + 0.05, levels[-1] + 0.5, "1 mV", va="center", color=INK)
+    right.set_xlim(-0.35, seconds + 0.45)
+    right.set_xticks(range(int(seconds) + 1))
+    right.set_yticks([])
+    right.set_xlabel("seconds")
+    right.grid(axis="x", color=GRID)
+    right.spines[:].set_visible(False)
+    right.tick_params(length=0)
+    fig.savefig(output, dpi=130, facecolor="white", bbox_inches="tight", pad_inches=0.15)
+    plt.close(fig)
 
 
 def traces(pdf, page, case, modern, window, output):
@@ -97,6 +135,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pdf")
     parser.add_argument("--page", type=int, default=1)
+    parser.add_argument("--hero", nargs=2, metavar=("PDF", "PAGE"), help="also draw the photo-to-signal image")
     parser.add_argument("--case", default="photo", choices=list(damage.CASES))
     parser.add_argument("--window", type=float, nargs=2, default=(3.2, 6.2), help="seconds to draw")
     parser.add_argument("--modern", default="output/modern")
@@ -105,9 +144,11 @@ def main():
     args = parser.parse_args()
     folder = Path(args.output)
     folder.mkdir(parents=True, exist_ok=True)
+    if args.hero:
+        hero(args.hero[0], int(args.hero[1]) - 1, 5, folder / "hero.png")
     traces(args.pdf, args.page - 1, args.case, args.modern, args.window, folder / "traces.png")
     scores(args.table, folder / "scores.png")
-    print(f"Saved {folder}/traces.png and {folder}/scores.png")
+    print(f"Saved the figures in {folder}")
 
 
 if __name__ == "__main__":

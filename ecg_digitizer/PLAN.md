@@ -234,7 +234,7 @@ so read the percentages next to it. A flat line gets about 0 dB.
 python evaluate.py data/*.pdf --save-images output/images
 external/venv/bin/python raster_modern.py output/images output/modern
 python evaluate.py data/*.pdf --modern output/modern
-python figure.py data/b_12_leads.pdf --case "clean 200 dpi"
+python figure.py data/b_12_leads.pdf --case "clean 200 dpi" --hero data/b_6_leads.pdf 2
 ```
 
 The AI takes 1–25 s per image on the CPU and **24 GB of memory at 200 dpi, 36 GB at
@@ -258,7 +258,7 @@ If training is needed, [ECG-Image-Kit](https://github.com/alphanumericslab/ecg-i
 
 ### Phase 5: publish (done)
 
-- README in the style of the other projects, two figures, and an entry in the main README.
+- README with three figures, featured at the top of the main README.
 - `python tests/fake_pdf.py demo.pdf` writes a made-up ECG, so anyone can try the tool
   without the real files.
 - Checked in a clean copy with a fresh install: every command works, and the tests on
